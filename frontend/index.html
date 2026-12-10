@@ -1,21 +1,60 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
-<script type="importmap">
-{
-  "imports": {
-    "ethers": "https://cdn.jsdelivr.net/npm/ethers@6/+esm"
-  }
-}
-</script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0d16">
-  <title>QMSwap</title>
-  <link rel="stylesheet" href="/style-v3.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101321"><title>QMSwap · Perpetual</title>
+  <link rel="stylesheet" href="/qms-core/perpetual.css">
 </head>
 <body>
-  <div id="app"></div>
-  <script type="module" src="/src-v3.js"></script>
-</body>
-</html>
+<div id="qmsHeaderMount"></div>
+<main><p id="perpServiceStatus" class="qms-perp-status" role="status">Checking QMS Testnet trading service...</p>
+  <div class="overview"><div><label for="market">Perpetual market</label>
+    <h1><select id="market"><option value="0">BTC-USDT</option><option value="1">ETH-USDT</option></select></h1></div>
+    <div><span>Mark Price · USDT</span><strong id="mark">—</strong></div>
+    <div><span>Index Price · USDT</span><strong id="index">—</strong></div>
+    <div><span>1 USDT · USDC</span><strong id="fx">—</strong></div>
+    <div><span>Oracle</span><strong class="small" id="fresh">—</strong></div></div>
+  <div class="grid"><section id="qmsPriceChart" class="qms-chart-panel">
+    <div class="qms-chart-header">
+        <div>
+            <h2 id="qmsChartSymbol">BTC-USDT</h2>
+            <span class="qms-chart-price" id="qmsChartPrice">—</span>
+        </div>
+        <div class="qms-chart-intervals">
+            <button type="button" data-interval="1m">1m</button>
+            <button type="button" data-interval="5m">5m</button>
+            <button type="button" data-interval="15m">15m</button>
+            <button type="button" data-interval="1h" class="active">1H</button>
+            <button type="button" data-interval="4h">4H</button>
+            <button type="button" data-interval="1d">1D</button>
+        </div>
+    </div>
+
+    <div class="qms-chart-ohlc" id="qmsChartOHLC">—</div>
+
+    <div class="qms-chart-container">
+        <canvas id="qmsCandleCanvas"></canvas>
+    </div>
+
+    <div class="qms-chart-footer">
+        <span>Binance Spot · Reference price</span>
+        <span id="qmsChartStatus">Loading...</span>
+    </div>
+</section>
+  <section><h2>Limit Order</h2><form id="order"><div class="sides"><label><input type="radio" name="side" value="buy" checked> Long</label><label><input type="radio" name="side" value="sell"> Short</label></div>
+    <label>Limit Price (USDT)<input name="price" inputmode="decimal" required></label>
+    <div class="pair"><label>Size <span id="unit"></span><input name="size" inputmode="decimal" value="0.01" required></label>
+      <label>Leverage (×)<input name="leverage" type="number" min="1" max="100" step="1" value="5" required></label></div>
+    <p id="estimate" class="hint">—</p><button class="primary" type="submit">Sign Limit Order</button></form></section></div>
+  <section><div class="heading"><h2>USDC Margin</h2><span id="account">Wallet not connected</span></div>
+    <div class="balances"><div><span>Wallet Balance</span><strong id="walletBalance">—</strong></div><div><span>Available Balance</span><strong id="available">—</strong></div>
+      <form id="cash"><label>USDC Amount<input name="amount" inputmode="decimal" placeholder="100" required></label>
+        <button name="cashAction" value="deposit">Deposit</button><button name="cashAction" value="withdraw">Withdraw</button></form></div></section>
+  <section><h2>Open Orders</h2><div class="table-wrap"><table><thead><tr><th>Market</th><th>Side</th><th>Price</th><th>Remaining</th><th></th></tr></thead><tbody id="mine"></tbody></table></div></section>
+  <section><div class="heading"><h2>My Positions</h2><span>Isolated margin</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry Price</th><th>USDC Margin</th><th>PnL after funding</th><th></th></tr></thead><tbody id="positions"></tbody></table></div>
+    <div class="pager"><button id="older" hidden>Older Positions</button><button id="newest" hidden>Latest Positions</button></div>
+    <p class="hint">Positions can be closed subject to available liquidity and contract risk checks.</p></section>
+  <p id="message" role="status" aria-live="polite">Loading order book…</p>
+</main><script type="module" src="/qms-core/perpetual.js"></script><script type="module" src="/qms-core/price-chart.js"></script><script type="module" src="/qms-core/binance-order-ui.js"></script>
+</body></html>

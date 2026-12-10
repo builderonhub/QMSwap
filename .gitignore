@@ -42,3 +42,54 @@ translate-qmswap-english.mjs
 
 /scripts/
 !frontend/deployments/qmswap-limit-order-v3.json
+
+
+# QMS_CLOUD_V9
+.env
+.env.*
+!.env.example
+node_modules/
+backups/
+*.dpapi
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+perpdex/var/
+deployment.json
+tusdc-deployment.json
+backend-config*.json
+maker-quotes-*.json
+.vercel/
+# QMSwap private data and generated files
+.env
+.env.*
+!.env.example
+*.dpapi
+*.pem
+*.key
+*.bak
+*.bak-*
+*.sqlite
+*.sqlite-*
+*.log
+backups/
+node_modules/
+perpdex/artifacts/
+perpdex/cache/
+perpdex/var/
+frontend/dist/
+.vercel/
+**/*-config.json
+**/*-pending-*.json
+**/*-deploy.json
+
+# Build output
+/frontend/dist/
+
+# Public deployment files
+!/frontend/deployments/
+!/frontend/deployments/*.json
+!/scripts/deploy-limit-order-v3.js
+/.qmswap-unified/site-*/
+/PHASE1-AUDIT.txt

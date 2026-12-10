@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/.env
+**/.env.*
+**/*.dpapi
+**/*.sqlite
+**/*.sqlite-*
+**/*.db
+**/*.db-*
+**/backups
+**/artifacts
+**/cache
+**/var
+**/dist
+**/deployment.json
+**/tusdc-deployment.json
+**/backend-config*.json

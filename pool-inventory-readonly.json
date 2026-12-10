@@ -1,0 +1,152 @@
+[
+  {
+    "Pool": "QMS/USDT",
+    "Pair": "0xE68f38EDaf332d4020a6d27c070281A714318926",
+    "Reserve0": "233603595.750156 USDT",
+    "Reserve1": "43.000010044956504184 WQMS",
+    "ActualBalance0": "233603595.750156",
+    "ActualBalance1": "43.000010044956504184",
+    "TotalLP": "0.09955344699999174",
+    "DeployerLP": "0.09955344699999074"
+  },
+  {
+    "Pool": "QMS/USDC",
+    "Pair": "0xE4a3AeF925c4d2Efb42E4EF647518fD24FBe0D0F",
+    "Reserve0": "0.500751126690035053 WQMS",
+    "Reserve1": "2.0 USDC",
+    "ActualBalance0": "0.500751126690035053",
+    "ActualBalance1": "2.0",
+    "TotalLP": "0.000001",
+    "DeployerLP": "0.000000999999999"
+  },
+  {
+    "Pool": "QMS/ETH",
+    "Pair": "0x32f322a8a3D196d16D981094Ca68e6197C4811Fc",
+    "Reserve0": "0.000425383483210113 WETH",
+    "Reserve1": "1.0 WQMS",
+    "ActualBalance0": "0.000425383483210113",
+    "ActualBalance1": "1.0",
+    "TotalLP": "0.020624826864973024",
+    "DeployerLP": "0.020624826864972024"
+  },
+  {
+    "Pool": "QMS/BTC",
+    "Pair": "0x044FedD0CDe0339f000C8759ee63eAd71F267F9f",
+    "Reserve0": "1.0 WQMS",
+    "Reserve1": "0.0000124 WBTC",
+    "ActualBalance0": "1.0",
+    "ActualBalance1": "0.0000124",
+    "TotalLP": "0.000000035213633723",
+    "DeployerLP": "0.000000035213632723"
+  },
+  {
+    "Pool": "QMS/BNB",
+    "Pair": "0xC393cCdA7bE8957BC05C79493F989a3e7506C77c",
+    "Reserve0": "1.0 WQMS",
+    "Reserve1": "0.001400168020162419 WBNB",
+    "ActualBalance0": "1.0",
+    "ActualBalance1": "0.001400168020162419",
+    "TotalLP": "0.037418819064241177",
+    "DeployerLP": "0.037418819064240177"
+  },
+  {
+    "Pool": "USDT/USDC",
+    "Pair": "0xA19c521D81443E719c746E7EDaEEb2BC9beea628",
+    "Reserve0": "500000000.0 USDT",
+    "Reserve1": "500000000.0 USDC",
+    "ActualBalance0": "500000000.0",
+    "ActualBalance1": "500000000.0",
+    "TotalLP": "0.0005",
+    "DeployerLP": "0.000499999999999"
+  },
+  {
+    "Pool": "USDT/ETH",
+    "Pair": "0xe9F442221A78675553c1Ff76e7b75aC2B7E1c398",
+    "Reserve0": "250000000.783281151416110977 WETH",
+    "Reserve1": "587704998167.23247 USDT",
+    "ActualBalance0": "250000000.783281151416110977",
+    "ActualBalance1": "587704998167.23247",
+    "TotalLP": "12121.313872678984464446",
+    "DeployerLP": "12121.313872678984463446"
+  },
+  {
+    "Pool": "USDT/BTC",
+    "Pair": "0x0bE288299f86f3E98DD2B2400ACE600583845cb6",
+    "Reserve0": "20155904919618.251181 USDT",
+    "Reserve1": "250000001.0 WBTC",
+    "ActualBalance0": "20155904919618.251181",
+    "ActualBalance1": "250000001.0",
+    "TotalLP": "0.709857468087784507",
+    "DeployerLP": "0.709857468087783507"
+  },
+  {
+    "Pool": "USDT/BNB",
+    "Pair": "0x0Ff16FCBe7A7C7aCFa03435dd7DB8E236c66961f",
+    "Reserve0": "178550000000.0 USDT",
+    "Reserve1": "250000000.0 WBNB",
+    "ActualBalance0": "178550000000.0",
+    "ActualBalance1": "250000000.0",
+    "TotalLP": "6681.130143920263434999",
+    "DeployerLP": "6681.130143920263433999"
+  },
+  {
+    "Pool": "USDC/ETH",
+    "Pair": "0x4424BedA8d093B52F9CEA1466EE57b3Dbe66a329",
+    "Reserve0": "250000019.452872518990563053 WETH",
+    "Reserve1": "587704998784.325535 USDC",
+    "ActualBalance0": "250000019.452872518990563053",
+    "ActualBalance1": "587704998784.325535",
+    "TotalLP": "12121.314331003905335874",
+    "DeployerLP": "12121.314331003905334874"
+  },
+  {
+    "Pool": "USDC/BTC",
+    "Pair": "0x62A00C93e414B0Cb46410Ed5192b11b56cbb67c8",
+    "Reserve0": "20155905000000.0 USDC",
+    "Reserve1": "250000000.0 WBTC",
+    "ActualBalance0": "20155905000000.0",
+    "ActualBalance1": "250000000.0",
+    "TotalLP": "0.709857468087784507",
+    "DeployerLP": "0.709857468087783507"
+  },
+  {
+    "Pool": "USDC/BNB",
+    "Pair": "0x5b60E08Fd3535105bc06a7Cc03f6383cD7c5a1Cf",
+    "Reserve0": "178550000000.0 USDC",
+    "Reserve1": "250000000.0 WBNB",
+    "ActualBalance0": "178550000000.0",
+    "ActualBalance1": "250000000.0",
+    "TotalLP": "6681.130143920263434999",
+    "DeployerLP": "6681.130143920263433999"
+  },
+  {
+    "Pool": "ETH/BTC",
+    "Pair": "0x9A94bB32D7053F9Bd47080E405d3F4ddE8B45353",
+    "Reserve0": "42538.34832101139176968 WETH",
+    "Reserve1": "1240.33130737 WBTC",
+    "ActualBalance0": "42538.34832101139176968",
+    "ActualBalance1": "1240.33130737",
+    "TotalLP": "0.072637211666170462",
+    "DeployerLP": "0.072637211666169462"
+  },
+  {
+    "Pool": "ETH/BNB",
+    "Pair": "0x776955DE8dD6137e73B519E5b4E99B814D06892F",
+    "Reserve0": "42538.34832101139176968 WETH",
+    "Reserve1": "140016.802016241949033884 WBNB",
+    "ActualBalance0": "42538.34832101139176968",
+    "ActualBalance1": "140016.802016241949033884",
+    "TotalLP": "77175.666469172717903413",
+    "DeployerLP": "77175.666469172717902413"
+  },
+  {
+    "Pool": "BTC/BNB",
+    "Pair": "0x5d76603C047Bd2cdECB71e0FF540d7AC63F218FC",
+    "Reserve0": "1240.33130737 WBTC",
+    "Reserve1": "140016.802016241949033884 WBNB",
+    "ActualBalance0": "1240.33130737",
+    "ActualBalance1": "140016.802016241949033884",
+    "TotalLP": "0.131782860455588771",
+    "DeployerLP": "0.131782860455587771"
+  }
+]

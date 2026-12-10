@@ -137,7 +137,7 @@ async function ensureSharedWallet() {
 let currentSide = "buy";
 let refreshing = false;
 
-const CORE_MARKET_SYMBOLS = ["QMS", "BTC", "ETH", "USDT"];
+const CORE_MARKET_SYMBOLS = ["QMS", "BTC", "ETH", "USDT", "USDC"];
 const CORE_MARKET_SET = new Set(CORE_MARKET_SYMBOLS);
 
 let corePairSnapshots = [];
@@ -251,6 +251,10 @@ async function loadQwapMarketConfig() {
   const network = await rpc.getNetwork();
   if (Number(network.chainId) !== CHAIN_ID) {
     throw new Error(`Unexpected RPC chain ID: ${network.chainId}`);
+  }
+  $("currentBlock").textContent = (await rpc.getBlockNumber()).toLocaleString("en-US");
+  if (await rpc.getCode(routerAddress) === "0x") {
+    throw new Error("The configured QWAP router is not deployed on this network");
   }
 
   qwapConfig = {
@@ -419,24 +423,15 @@ async function discoverQwapPools() {
     return true;
   }
 
-  // These ten pools were confirmed active on QMS Testnet.
-  // Loading them directly avoids a Factory scan before first render.
-  const coreSeeds = [
-    ["QMS/USDC", "0xc9c07DC80B9381615ef5a575c333125F711465eD"],
-    ["QMS/USDT", "0xeE027e0beEeE782e700Ca024514494b045F7278d"],
-    ["QMS/BTC",  "0xEf7773f9CeC2F034f94622A524B1Cf242C775042"],
-    ["QMS/ETH",  "0x46C41Cf1E80549c67958601a9b79d9a162FC55a2"],
-    ["USDC/USDT","0x54f221a63e9d0F23d4cF8e12436Fe58E7D807704"],
-    ["USDC/BTC", "0x0265aE868d937372f0273E1DfAf40478fc3d9b19"],
-    ["USDC/ETH", "0x3768B01813fA03A4863A44392Ed7F8F801455fc3"],
-    ["USDT/BTC", "0x380D05428aaC8C958BeE96C5fbd349D1C415d1f4"],
-    ["USDT/ETH", "0xa60f8dfd3E65A2A9E346Ed51a4863949798dEeaB"],
-    ["BTC/ETH",  "0x8308FdBD7D1487D4a46De712C2766d7a8E671360"]
-  ];
-
-  for (const [key, address] of coreSeeds) {
-    const [a, b] = key.split("/");
-    if (token(a) && token(b)) addPair(key, address);
+  const symbols = CORE_MARKET_SYMBOLS.filter(symbol => token(symbol));
+  const pairs = symbols.flatMap((a, i) => symbols.slice(i + 1).map(b => [a, b]));
+  const discovered = await mapLimit(pairs, 3, async ([a, b]) => ({
+    key: `${a}/${b}`,
+    address: await factoryRead.getPair(token(a).address, token(b).address)
+  }));
+  for (const pair of discovered) {
+    if (pair.error) throw new Error(`QWAP factory lookup failed: ${pair.error}`);
+    addPair(pair.key, pair.address);
   }
 
   const assets = Object.values(tokenMap);
@@ -2083,7 +2078,7 @@ async function refreshMarket() {
       );
     });
 
-    // Load the ten core pools first. Imported assets do not block
+    // Load the known-token pools first. Imported assets do not block
     // the initial token table or the main market statistics.
     corePairSnapshots = await readCurrentPools(corePairs);
 
@@ -2126,7 +2121,7 @@ async function refreshMarket() {
       void refreshExtraMarketPools(extraPairs);
     }
 
-    // The default chart loads after the six USDT-market pools are ready.
+    // The default chart loads after the current prices are ready.
     if (
       !historyRefreshing &&
       Date.now() - lastHistoryRefreshAt >= 300000
@@ -3207,7 +3202,7 @@ async function loadOrderBookDeployment() {
     }
 
     if (await rpc.getCode(address) === "0x") {
-      throw new Error("No V3 Order Book bytecode at configured address.");
+      throw new Error("Limit orders are unavailable. The configured order book is not deployed on QMS Testnet 2.");
     }
 
     const book = new ethers.Contract(
@@ -4235,8 +4230,27 @@ export async function initMarket(context) {
   walletAccount = context?.getAccount?.() || "";
   walletSigner = context?.getSigner?.() || null;
 
-  await loadQwapMarketConfig();
-  await discoverQwapPools();
+  $("refreshBtn").onclick = startMarket;
+  await startMarket();
+}
+
+async function startMarket() {
+  const refreshButton = $("refreshBtn");
+  if (refreshButton.disabled) return;
+  refreshButton.disabled = true;
+  setStatus("Connecting to QMS Testnet...");
+
+  try {
+    await loadQwapMarketConfig();
+    await discoverQwapPools();
+  } catch (error) {
+    refreshButton.disabled = false;
+    const reason = error?.shortMessage || error?.message || "Connection failed";
+    setStatus(`Market data unavailable: ${reason}. Select Refresh to retry.`, "error");
+    $("tokenRows").rows[0].cells[0].textContent = "Market data unavailable.";
+    setOrderStatus("Waiting for the market connection.", "warn");
+    return;
+  }
 
   selectedChartToken = tokenMap.BTC
     ? "BTC"
@@ -4294,7 +4308,7 @@ export async function initMarket(context) {
     chartResizeBound = true;
   }
 
-  $("refreshBtn").addEventListener("click", refreshMarket);
+  refreshButton.onclick = refreshMarket;
 
   void loadMyOrders().catch(error => {
     console.warn("Order history load failed:", error);

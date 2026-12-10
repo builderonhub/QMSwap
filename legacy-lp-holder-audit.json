@@ -1,0 +1,110 @@
+[
+  {
+    "pool": "USDT/WETH legacy 1",
+    "pair": "0x3fB58deFd0680Ed25493201CC157c4B19601c82d",
+    "transferEventsScanned": 2,
+    "totalSupply": "4949747468305832670",
+    "holderCount": 1,
+    "holderBalancesSum": "4949747468305831670",
+    "unaccountedSupply": "1000",
+    "allHolderBalancesMatchHistory": true,
+    "holders": [
+      {
+        "address": "0xde0E761Fd75E568814af15331A4a62EC3E559e79",
+        "reconstructedLP": "4949747468305831670",
+        "actualLP": "4949747468305831670",
+        "matchesHistory": true
+      }
+    ]
+  },
+  {
+    "pool": "USDC/WETH legacy 1",
+    "pair": "0x6B39fc426A6886094487cb52460426F4a944B2f7",
+    "transferEventsScanned": 2,
+    "totalSupply": "4949747468305832670",
+    "holderCount": 1,
+    "holderBalancesSum": "4949747468305831670",
+    "unaccountedSupply": "1000",
+    "allHolderBalancesMatchHistory": true,
+    "holders": [
+      {
+        "address": "0xde0E761Fd75E568814af15331A4a62EC3E559e79",
+        "reconstructedLP": "4949747468305831670",
+        "actualLP": "4949747468305831670",
+        "matchesHistory": true
+      }
+    ]
+  },
+  {
+    "pool": "USDT/WETH legacy 2",
+    "pair": "0xc61caa0BBEa6E35e213440459e82576A13C9350E",
+    "transferEventsScanned": 3,
+    "totalSupply": "146288379579514107078",
+    "holderCount": 1,
+    "holderBalancesSum": "146288379579514106078",
+    "unaccountedSupply": "1000",
+    "allHolderBalancesMatchHistory": true,
+    "holders": [
+      {
+        "address": "0xde0E761Fd75E568814af15331A4a62EC3E559e79",
+        "reconstructedLP": "146288379579514106078",
+        "actualLP": "146288379579514106078",
+        "matchesHistory": true
+      }
+    ]
+  },
+  {
+    "pool": "WBTC/USDT legacy",
+    "pair": "0x45268B420D975DADf817D8a352BfF4Bb2099DBCb",
+    "transferEventsScanned": 3,
+    "totalSupply": "1141675961032724",
+    "holderCount": 1,
+    "holderBalancesSum": "1141675961031724",
+    "unaccountedSupply": "1000",
+    "allHolderBalancesMatchHistory": true,
+    "holders": [
+      {
+        "address": "0xde0E761Fd75E568814af15331A4a62EC3E559e79",
+        "reconstructedLP": "1141675961031724",
+        "actualLP": "1141675961031724",
+        "matchesHistory": true
+      }
+    ]
+  },
+  {
+    "pool": "WBNB/USDT legacy",
+    "pair": "0x0Fa373dC7d4495C422aD26fC72d03C23766F1082",
+    "transferEventsScanned": 2,
+    "totalSupply": "1344228403211299504491",
+    "holderCount": 1,
+    "holderBalancesSum": "1344228403211299503491",
+    "unaccountedSupply": "1000",
+    "allHolderBalancesMatchHistory": true,
+    "holders": [
+      {
+        "address": "0xde0E761Fd75E568814af15331A4a62EC3E559e79",
+        "reconstructedLP": "1344228403211299503491",
+        "actualLP": "1344228403211299503491",
+        "matchesHistory": true
+      }
+    ]
+  },
+  {
+    "pool": "USDC/WETH legacy 2",
+    "pair": "0x598838D32D9780791d795F33D5e81134dF836A24",
+    "transferEventsScanned": 2,
+    "totalSupply": "97645890850562677428",
+    "holderCount": 1,
+    "holderBalancesSum": "97645890850562676428",
+    "unaccountedSupply": "1000",
+    "allHolderBalancesMatchHistory": true,
+    "holders": [
+      {
+        "address": "0xde0E761Fd75E568814af15331A4a62EC3E559e79",
+        "reconstructedLP": "97645890850562676428",
+        "actualLP": "97645890850562676428",
+        "matchesHistory": true
+      }
+    ]
+  }
+]

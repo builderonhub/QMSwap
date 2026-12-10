@@ -4,13 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "perps:test": "npm --prefix perpdex test",
+    "perps:build": "npm --prefix perpdex run build",
     "compile": "hardhat compile",
     "test": "hardhat test",
     "deploy:qms": "hardhat run scripts/deploy.js --network qmsTestnet",
-    "dev": "vite frontend --host 127.0.0.1",
+    "dev": "vite frontend --host 127.0.0.1 --port 5273 --strictPort",
+    "build": "vite build frontend",
     "add-liquidity:qms": "hardhat run scripts/add-liquidity.js --network qmsTestnet",
     "deploy:v2": "hardhat run scripts/deploy-v2.js --network qmsTestnet",
-    "switch:official-v2": "hardhat run scripts/switch-official-v2.js --network qmsTestnet"
+    "switch:official-v2": "hardhat run scripts/switch-official-v2.js --network qmsTestnet",
+    "preview": "vite preview frontend --host 127.0.0.1 --port 5273 --strictPort",
+    "perps:local": "npm --prefix perpdex run dev",
+    "perps:qms": "npm --prefix perpdex run start"
   },
   "dependencies": {
     "ethers": "^6.17.0"

@@ -1,0 +1,374 @@
+:root{font:15px/1.5 "Inter","Segoe UI",sans-serif;color:#e9eefa;background:#0b0e16;color-scheme:dark;--muted:#a1aec3;--line:#293249;--mint:#72ebc5;--rose:#ff93a6}
+*{box-sizing:border-box}body{margin:0}header{border-bottom:1px solid var(--line);background:#111522}.bar,main{max-width:1180px;margin:auto;padding:0 24px}.bar,.actions,.heading,.balances,.pager{display:flex;align-items:center;gap:14px}.bar{min-height:72px;justify-content:space-between}.brand{color:inherit;text-decoration:none;font-size:21px;font-weight:750;display:flex;align-items:center;gap:7px}.brand b{background:#b2a1ff;color:#19152e;border-radius:10px;padding:1px 10px;margin-right:3px}.brand span{font-weight:450}.network,.hint,.heading span,.overview span,.balances span,label,#block{color:var(--muted);font-size:13px}.network{border:1px solid var(--line);padding:4px 10px;border-radius:16px}
+main{padding-top:27px;padding-bottom:65px}.overview{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:12px 0 28px}.overview strong,.balances strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}.overview strong.small{font-size:16px}.overview h1{margin:0}select,button,input{font:inherit}select{background:transparent;color:inherit;border:0;font-size:32px;font-weight:700}option{background:#161d2b;font-size:18px}.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}section{border:1px solid var(--line);background:#131824;border-radius:12px;padding:20px;margin:0 0 16px}h2{font-size:18px;margin:0 0 15px}.heading{justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}.heading h2{margin:0}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}td,th{padding:9px 7px;white-space:nowrap;border-bottom:1px solid #263047}td:first-child,th:first-child{text-align:left}th{font-weight:500;font-size:12px;color:var(--muted)}.bid,.ok{color:var(--mint)}.ask,.warn{color:var(--rose)}button{background:#293148;color:#eff3ff;border:1px solid #42516c;border-radius:7px;padding:7px 12px;cursor:pointer}button:hover,button:focus-visible{border-color:#b2a1ff}button:disabled{opacity:.5;cursor:wait}button.quote{background:transparent;border:0;color:inherit;font-weight:650;padding:0}.primary{width:100%;background:#b7a3ff;border:0;color:#171329;font-weight:700;padding:11px}.sides,.pair{display:flex;gap:12px}.sides{margin-bottom:12px}.sides label,.pair label{flex:1}.sides label{cursor:pointer;border:1px solid var(--line);padding:7px;border-radius:6px;text-align:center}.sides label:has(:checked){border-color:var(--mint);color:var(--mint)}.sides label:last-child:has(:checked){border-color:var(--rose);color:var(--rose)}input:not([type=radio]){display:block;border-radius:6px;border:1px solid #354157;background:#0e131e;color:#f5f8ff;width:100%;padding:8px 10px;margin:4px 0 10px}.balances{justify-content:space-between;flex-wrap:wrap}.balances form{display:flex;align-items:end;gap:7px}.balances input:not([type=radio]){margin-bottom:0}.hint{margin:12px 0 0}#estimate{margin:0 0 12px}.empty{text-align:center!important;color:var(--muted)}#message{position:sticky;bottom:12px;background:#202840;border:1px solid #465674;padding:10px 14px;border-radius:9px;overflow-wrap:anywhere}#message:empty,.pager:empty{display:none}.pager{margin-top:10px}
+@media(max-width:760px){.bar,main{padding-left:14px;padding-right:14px}.bar{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.actions{gap:6px;flex-wrap:wrap}.grid{display:block}.overview{justify-content:flex-start}.overview>div:first-child{width:100%}.overview strong{font-size:18px}section{padding:14px}.balances form{width:100%}}
+
+/* QMSWAP V6.2 - TRADING CHART */
+
+#perpServiceStatus[hidden] {
+    display:none !important;
+}
+
+main {
+    max-width:1600px;
+}
+
+.grid {
+    grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);
+    align-items:stretch;
+}
+
+.qms-chart-panel {
+    min-width:0;
+    padding:18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.qms-chart-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.qms-chart-header h2 {
+    margin:0 0 5px;
+    font-size:17px;
+}
+
+.qms-chart-price {
+    font-size:23px;
+    font-weight:750;
+    font-variant-numeric:tabular-nums;
+}
+
+.qms-chart-intervals {
+    display:flex;
+    gap:4px;
+    flex-wrap:wrap;
+}
+
+.qms-chart-intervals button {
+    padding:6px 9px;
+    font-size:12px;
+    background:transparent;
+    border-color:transparent;
+    color:#a1aec3;
+}
+
+.qms-chart-intervals button.active {
+    background:#183c34;
+    color:#72ebc5;
+    border-color:#285549;
+}
+
+.qms-chart-ohlc {
+    min-height:18px;
+    font-size:11px;
+    color:#a1aec3;
+    font-variant-numeric:tabular-nums;
+}
+
+.qms-chart-container {
+    position:relative;
+    flex:1;
+    min-height:340px;
+    background:#101521;
+    overflow:hidden;
+    border-radius:7px;
+}
+
+#qmsCandleCanvas {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    cursor:crosshair;
+}
+
+.qms-chart-footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:11px;
+    color:#91a1b6;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+@media(max-width:950px) {
+    .grid {
+        grid-template-columns:minmax(0,1fr);
+    }
+
+    .qms-chart-container {
+        min-height:320px;
+    }
+}
+
+
+/* ===== QMSWAP BINANCE-STYLE ORDER TICKET ===== */
+
+.qms-binance-ticket {
+  background: linear-gradient(180deg, rgba(19,27,43,.96), rgba(14,22,36,.96)) !important;
+  border: 1px solid #24324a !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .22);
+  min-height: auto !important;
+}
+
+.qms-binance-ticket h1,
+.qms-binance-ticket h2,
+.qms-binance-ticket h3,
+.qms-binance-ticket h4 {
+  margin: 0 0 12px 0 !important;
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  letter-spacing: -.02em;
+}
+
+.qms-order-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(120, 138, 160, .16);
+}
+
+.qms-order-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qms-order-tabs button {
+  background: #131c2d;
+  border: 1px solid #2a3a54;
+  color: #b6c2d2;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: default;
+}
+
+.qms-order-tabs button.active {
+  color: #f0b90b;
+  background: rgba(240,185,11,.10);
+  border-color: rgba(240,185,11,.45);
+}
+
+.qms-order-tabs button:disabled {
+  opacity: .65;
+}
+
+.qms-order-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qms-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #101827;
+  border: 1px solid #2b364a;
+  color: #d7e0ea;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.qms-badge-leverage {
+  color: #f0b90b;
+  border-color: rgba(240,185,11,.35);
+  background: rgba(240,185,11,.08);
+}
+
+.qms-binance-ticket label,
+.qms-binance-ticket .label,
+.qms-binance-ticket span,
+.qms-binance-ticket p {
+  color: #a5b4c6;
+}
+
+.qms-binance-ticket input,
+.qms-binance-ticket select,
+.qms-binance-ticket textarea {
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: #0f1726 !important;
+  border: 1px solid #2a3850 !important;
+  color: #f3f6fa !important;
+  font-size: 18px !important;
+  padding: 0 14px !important;
+  box-shadow: none !important;
+}
+
+.qms-binance-ticket input:focus,
+.qms-binance-ticket select:focus,
+.qms-binance-ticket textarea:focus {
+  border-color: rgba(240,185,11,.55) !important;
+  box-shadow: 0 0 0 3px rgba(240,185,11,.12) !important;
+  outline: none !important;
+}
+
+.qms-side-btn {
+  min-height: 46px !important;
+  border-radius: 12px !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  transition: .18s ease;
+}
+
+.qms-side-long {
+  border: 1px solid rgba(14,203,129,.42) !important;
+  background: rgba(14,203,129,.08) !important;
+  color: #67e8af !important;
+}
+
+.qms-side-short {
+  border: 1px solid rgba(246,70,93,.42) !important;
+  background: rgba(246,70,93,.08) !important;
+  color: #fda4af !important;
+}
+
+.qms-side-long.qms-side-active {
+  background: rgba(14,203,129,.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(14,203,129,.25);
+}
+
+.qms-side-short.qms-side-active {
+  background: rgba(246,70,93,.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(246,70,93,.25);
+}
+
+.qms-order-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+
+.qms-order-info > div {
+  background: #101827;
+  border: 1px solid #25344c;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.qms-order-info span {
+  display: block;
+  font-size: 11px;
+  color: #91a1b6;
+  margin-bottom: 4px;
+}
+
+.qms-order-info strong {
+  font-size: 13px;
+  color: #eef4fb;
+}
+
+.qms-quick-size {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.qms-quick-size button {
+  min-width: 58px;
+  height: 34px;
+  border-radius: 9px;
+  background: #111b2b;
+  border: 1px solid #2a3850;
+  color: #c0cbd8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.qms-quick-size button.active,
+.qms-quick-size button:hover {
+  border-color: rgba(240,185,11,.40);
+  color: #f0b90b;
+  background: rgba(240,185,11,.08);
+}
+
+.qms-submit-long,
+.qms-submit-short {
+  height: 50px !important;
+  border-radius: 12px !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  margin-top: 10px !important;
+  border: none !important;
+}
+
+.qms-submit-long {
+  background: linear-gradient(180deg, #0ecb81, #0ca96b) !important;
+  color: #07160f !important;
+}
+
+.qms-submit-short {
+  background: linear-gradient(180deg, #f6465d, #dc3c53) !important;
+  color: white !important;
+}
+
+.qms-submit-long:hover {
+  filter: brightness(1.03);
+}
+
+.qms-submit-short:hover {
+  filter: brightness(1.03);
+}
+
+@media (max-width: 900px) {
+  .qms-order-info {
+    grid-template-columns: 1fr;
+  }
+
+  .qms-order-topbar {
+    align-items: flex-start;
+  }
+}
+
+/* QMS_CLEAN_PRICE_V82 */
+
+.overview > div:has(#mark),
+.overview > div:has(#index),
+.overview > div:has(#fx),
+.overview > div:has(#fresh) {
+    display: none !important;
+}
+
+.overview {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    grid-template-columns: none !important;
+    min-height: 0 !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+}
+
+#qmsPriceNotice {
+    font-size: 12px;
+    color: #f0b90b;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+#qmsPriceNotice[hidden] {
+    display: none !important;
+}

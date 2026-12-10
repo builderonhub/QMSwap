@@ -244,23 +244,7 @@
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap topbar">
-    <a class="brand" href="/"><span class="brand-mark">Q</span> QMSwap</a>
-    <nav>
-      <a href="/">Swap</a>
-      <a href="/liquidity.html">Add Liquidity</a>
-      <a href="/faucet.html">Faucet</a>
-      <a href="/portfolio.html">Portfolio</a>
-      <a href="/market.html" data-page="market">Market</a>
-      <a href="/history.html" class="active">History</a>
-    </nav>
-    <div class="actions top-actions">
-      <span class="network"><span class="dot"></span> QMS Testnet</span>
-      <button id="connectBtn" class="primary">Connect Wallet</button>
-    </div>
-  </div>
-</header>
+<div id="qmsHeaderMount"></div>
 
 <main class="wrap">
   <section class="intro">
@@ -395,6 +379,6 @@
   <footer>QMSwap · Transaction History · QMS Testnet</footer>
 </main>
 
-<script src="./history.js?build=20261030-p26"></script>
+<script type="module" src="./history.js"></script>
 </body>
 </html>

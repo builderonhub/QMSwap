@@ -15,3 +15,5 @@ Core capabilities:
 - **Unified Liquidity Access:** Provide one interface for discovering and accessing liquidity across the QMS ecosystem.
 
 QMSwap aims to make every supported token and liquidity pool on QMS easier to discover and access through a single non-custodial interface.
+
+The independent [QMS PerpDEX application](perpdex/README.md) includes a local trading demo. Start it with `npm run perps:dev`.

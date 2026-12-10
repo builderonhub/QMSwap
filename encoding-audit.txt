@@ -1,0 +1,190 @@
+﻿E:\web3\QMSwap\frontend\src-v3.js:339: return value ? `${value.slice(0,6)}â€¦${value.slice(-4)}` : "";
+E:\web3\QMSwap\frontend\src-v3.js:404: <footer class="footer">QMSwap Â· 0.30% swap fee</footer>
+E:\web3\QMSwap\frontend\src-v3.js:420: <button class="icon-btn" id="refreshBtn" title="Refresh">â†»</button>
+E:\web3\QMSwap\frontend\src-v3.js:423: <div class="amount-label"><span>From</span><span id="fromBalance">Balance: â€”</span></div>
+E:\web3\QMSwap\frontend\src-v3.js:429: <div class="flip-row"><button id="flipBtn" class="flip-btn" title="Reverse direction">â†“â†‘</button></div>
+E:\web3\QMSwap\frontend\src-v3.js:431: <div class="amount-label"><span>To (estimated)</span><span id="toBalance">Balance: â€”</span></div>
+E:\web3\QMSwap\frontend\src-v3.js:439: <div class="quote-line"><span>Minimum received</span><strong id="minReceived">â€”</strong></div>
+E:\web3\QMSwap\frontend\src-v3.js:586: link.textContent = "View transaction on QMSScan â†—";
+E:\web3\QMSwap\frontend\src-v3.js:1459: $("minReceived").textContent = "â€”";
+E:\web3\QMSwap\frontend\src-v3.js:1517: $("minReceived").textContent = "â€”";
+E:\web3\QMSwap\frontend\src-v3.js:1919: $("reservesInfo").textContent = "â€”";
+E:\web3\QMSwap\frontend\src-v3.js:1920: $("sharesInfo").textContent = "â€”";
+E:\web3\QMSwap\frontend\src-v3.js:2249: <div class="faucet-amount">Amount: â€”</div>
+E:\web3\QMSwap\frontend\src-v3.js:2250: <div class="faucet-balance">Balance: â€”</div>
+E:\web3\QMSwap\scripts\add-liquidity.js:60: `Kh�ng x�c d?nh du?c tham s? d?a ch? "${p.name}" c?a h�m ${fragment.name}.`
+E:\web3\QMSwap\scripts\add-liquidity.js:75: `Kh�ng x�c d?nh du?c tham s? b?o v? t?i thi?u "${p.name}". Chua g?i giao d?ch.`
+E:\web3\QMSwap\scripts\add-liquidity.js:86: `Kh�ng x�c d?nh du?c tham s? s? "${p.name}" c?a h�m ${fragment.name}. Chua g?i giao d?ch.`
+E:\web3\QMSwap\scripts\add-liquidity.js:91: `H�m ${fragment.name} c� tham s? ${p.type} chua du?c h? tr?. Chua g?i giao d?ch.`
+E:\web3\QMSwap\scripts\add-liquidity.js:98: if (!signer) throw new Error("Hardhat kh�ng t�m th?y v� t? c?u h�nh hi?n t?i.");
+E:\web3\QMSwap\scripts\add-liquidity.js:103: `Sai m?ng: chainId hi?n t?i l� ${network.chainId}, c?n 19480. D?ng l?i.`
+E:\web3\QMSwap\scripts\add-liquidity.js:124: throw new Error(`Kh�ng t�m th?y bytecode h?p d?ng t?i ${address}`);
+E:\web3\QMSwap\scripts\add-liquidity.js:143: console.log("V�:", account);
+E:\web3\QMSwap\scripts\add-liquidity.js:148: `${info[i].symbol}: v� c� ${format(info[i].balance, info[i].decimals)}, ` +
+E:\web3\QMSwap\scripts\add-liquidity.js:151: console.log("�?a ch?:", info[i].address);
+E:\web3\QMSwap\scripts\add-liquidity.js:164: console.log("\nKh�ng t�m th?y h�m addLiquidity trong ABI.");
+E:\web3\QMSwap\scripts\add-liquidity.js:165: console.log("C�c h�m li�n quan t�m th?y:", names.length ? names : "(kh�ng c�)");
+E:\web3\QMSwap\scripts\add-liquidity.js:167: "Chua g?i giao d?ch. C?n d?i chi?u ch�nh x�c h�m c?a h?p d?ng hi?n t?i."
+E:\web3\QMSwap\scripts\add-liquidity.js:172: console.log("C� nhi?u h�m addLiquidity:");
+E:\web3\QMSwap\scripts\add-liquidity.js:174: throw new Error("C� nhi?u h�m addLiquidity; d?ng d? tr�nh g?i nh?m.");
+E:\web3\QMSwap\scripts\add-liquidity.js:178: console.log("H�m s? g?i:", fragment.format("sighash"));
+E:\web3\QMSwap\scripts\add-liquidity.js:194: throw new Error("S? lu?ng kh�ng h?p l? ho?c c� qu� nhi?u ch? s? th?p ph�n.");
+E:\web3\QMSwap\scripts\add-liquidity.js:223: `S? du ${info[i].symbol} kh�ng d?. C?n ${format(amount, info[i].decimals)}, ` +
+E:\web3\QMSwap\scripts\add-liquidity.js:224: `dang c� ${format(info[i].balance, info[i].decimals)}. ` +
+E:\web3\QMSwap\scripts\add-liquidity.js:225: "Kh�ng t�m th?y h�m mint ph� h?p; chua th�m thanh kho?n."
+E:\web3\QMSwap\scripts\add-liquidity.js:230: `\nV� thi?u ${format(missing, info[i].decimals)} ${info[i].symbol}.`
+E:\web3\QMSwap\scripts\add-liquidity.js:233: `N?u token cho ph�p mint, g� MINT d? t?o d�ng ph?n thi?u (${info[i].symbol}): `
+E:\web3\QMSwap\scripts\add-liquidity.js:236: throw new Error("�� d?ng theo l?a ch?n c?a ngu?i d�ng.");
+E:\web3\QMSwap\scripts\add-liquidity.js:245: console.log("�� g?i mint:", mintTx.hash);
+E:\web3\QMSwap\scripts\add-liquidity.js:255: console.log("\n=== X�C NH?N ===");
+E:\web3\QMSwap\scripts\add-liquidity.js:259: console.log("Luu �: d�y l� thanh kho?n token th? nghi?m.");
+E:\web3\QMSwap\scripts\add-liquidity.js:260: const confirmation = await ask('G� ADD d? x�c nh?n n?p thanh kho?n: ');
+E:\web3\QMSwap\scripts\add-liquidity.js:262: throw new Error("�� h?y. Chua g?i giao d?ch addLiquidity.");
+E:\web3\QMSwap\scripts\add-liquidity.js:269: throw new Error(`ABI ${info[i].symbol} kh�ng c� allowance/approve.`);
+E:\web3\QMSwap\scripts\add-liquidity.js:285: console.log("�ang m� ph?ng addLiquidity tru?c khi g?i...");
+E:\web3\QMSwap\scripts\add-liquidity.js:288: console.log("�ang g?i giao d?ch addLiquidity...");
+E:\web3\QMSwap\scripts\add-liquidity.js:293: console.log("�� x�c nh?n t?i block:", receipt.blockNumber);
+E:\web3\QMSwap\scripts\add-liquidity.js:310: console.error("\nTHAO T�C D?NG:", error.shortMessage || error.message || error);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:80: throw new Error("Kh�ng t�m th?y du?ng d?n config V3/V4 trong src-v3.js.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:86: throw new Error("Kh�ng t�m th?y duy nh?t d�ng faucetAmount trong token ABI.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:107: throw new Error("Kh�ng t�m th?y v? tr� hi?n th? s? lu?ng faucet trong src-v3.js.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:118: throw new Error("src-v3.js sau ch?nh s?a kh�ng h?p l?:\n" + check.stderr);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:126: throw new Error("Kh�ng t�m th?y config V3 hi?n t?i.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:139: throw new Error(`Sai chain ID ${network.chainId}; y�u c?u ${CHAIN_ID}.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:143: if (!signer) throw new Error("Kh�ng c� signer.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:147: throw new Error(`V� signer ${admin} kh�c v� admin trong config V3.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:165: throw new Error("Kh�ng t�m th?y createPair(address,address) tr�n router ho?c factory.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:186: throw new Error("Staging V4 hi?n h?u thu?c c?u h�nh kh�c. Kh�ng ghi d�.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:192: console.log("T�m th?y staging V4; s? ti?p t?c t? d?a ch? d� x�c minh.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:227: throw new Error(`${role.key}: d?a ch? staging t?n t?i nhung th�ng s? token kh�ng kh?p.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:240: throw new Error(`Nonce chua d?ng b? (${latest}/${pending}). Kh�ng g?i giao d?ch m?i.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:272: `${role.key}: staging d� c� d?a ch? nhung chua c� bytecode. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:274: `Kh�ng t?o token tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:279: `${role.key}: staging c� d?a ch? chua du?c x�c minh v� kh�ng c� hash. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:317: throw new Error(`${role.key}: kh�ng l?y du?c deployment transaction.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:327: throw new Error(`${role.key}: giao d?ch deploy kh�ng th�nh c�ng. Hash=${tx.hash}`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:333: `${role.key}: d?a ch? th?c t? ${actualAddress} kh�c d?a ch? d? ki?n ${predictedAddress}.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:339: throw new Error(`${role.key}: receipt th�nh c�ng nhung chua c� bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:372: throw new Error(`${label}: factory tr? v? d?a ch? pair nhung kh�ng c� bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:396: `${label}: giao d?ch pair tru?c d� chua c� receipt. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:397: `Hash=${previous.txHash}. Kh�ng t?o c?p tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:403: `${label}: receipt tru?c d� th�nh c�ng nhung factory chua tr? v? pair. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:409: `${label}: staging c� l?n t?o pair chua r� k?t qu?. Kh�ng g?i l?i t? d?ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:437: throw new Error(`${label}: receipt th�nh c�ng nhung chua t�m th?y pair.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:457: `Ch? x�c minh du?c ${Object.keys(pairAddresses).length}/15 c?p. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:458: `Gi? nguy�n staging; kh�ng c?p nh?t config/frontend.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:505: `Deployment d� ho�n t?t nhung chuy?n frontend kh�ng th�nh c�ng. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v4.js:506: `�� kh�i ph?c src-v3.js. Config V4: ${CONFIG_V4}. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:76: throw new Error("Kh�ng th? chuy?n frontend sang config V5.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:82: throw new Error("Kh�ng t�m th?y duy nh?t d�ng faucetAmount trong token ABI.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:91: throw new Error("Frontend chua c� logic hi?n th? admin faucet.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:95: throw new Error("Frontend chua c� logic b? cooldown UI cho admin V5.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:99: throw new Error("Frontend chua c� ph�p t�nh t? l? thanh kho?n theo gi� tham chi?u.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:109: throw new Error("src-v3.js kh�ng h?p l?:\n" + check.stderr);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:120: throw new Error("Kh�ng t�m th?y config V3 hi?n t?i.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:133: throw new Error(`Sai chain ID ${network.chainId}; y�u c?u ${CHAIN_ID}.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:137: if (!signer) throw new Error("Kh�ng c� signer.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:141: throw new Error(`V� signer ${admin} kh�c v� admin trong config V3.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:159: throw new Error("Kh�ng t�m th?y createPair(address,address) tr�n router ho?c factory.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:180: throw new Error("Staging V4 hi?n h?u thu?c c?u h�nh kh�c. Kh�ng ghi d�.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:186: console.log("T�m th?y staging V4; s? ti?p t?c t? d?a ch? d� x�c minh.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:221: throw new Error(`${role.key}: d?a ch? staging t?n t?i nhung th�ng s? token kh�ng kh?p.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:234: throw new Error(`Nonce chua d?ng b? (${latest}/${pending}). Kh�ng g?i giao d?ch m?i.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:266: `${role.key}: staging d� c� d?a ch? nhung chua c� bytecode. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:268: `Kh�ng t?o token tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:273: `${role.key}: staging c� d?a ch? chua du?c x�c minh v� kh�ng c� hash. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:311: throw new Error(`${role.key}: kh�ng l?y du?c deployment transaction.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:321: throw new Error(`${role.key}: giao d?ch deploy kh�ng th�nh c�ng. Hash=${tx.hash}`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:327: `${role.key}: d?a ch? th?c t? ${actualAddress} kh�c d?a ch? d? ki?n ${predictedAddress}.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:333: throw new Error(`${role.key}: receipt th�nh c�ng nhung chua c� bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:366: throw new Error(`${label}: factory tr? v? d?a ch? pair nhung kh�ng c� bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:390: `${label}: giao d?ch pair tru?c d� chua c� receipt. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:391: `Hash=${previous.txHash}. Kh�ng t?o c?p tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:397: `${label}: receipt tru?c d� th�nh c�ng nhung factory chua tr? v? pair. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:403: `${label}: staging c� l?n t?o pair chua r� k?t qu?. Kh�ng g?i l?i t? d?ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:431: throw new Error(`${label}: receipt th�nh c�ng nhung chua t�m th?y pair.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:451: `Ch? x�c minh du?c ${Object.keys(pairAddresses).length}/15 c?p. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:452: `Gi? nguy�n staging; kh�ng c?p nh?t config/frontend.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:499: `Deployment d� ho�n t?t nhung chuy?n frontend kh�ng th�nh c�ng. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v5.js:500: `�� kh�i ph?c src-v3.js. Config V4: ${CONFIG_V5}. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:80: throw new Error("Frontend kh�ng d�ng config V5 ho?c V6 nhu d? ki?n.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:87: throw new Error("Frontend thi?u ph�p t�nh s? lu?ng theo gi� tham chi?u.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:97: throw new Error("Frontend V6 kh�ng h?p l?:\n" + check.stderr);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:109: if (!match) throw new Error("Gi� tham chi?u kh�ng h?p l?: " + text);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:131: if (!Array.isArray(data)) throw new Error("Gi� tr? v? sai d?nh d?ng.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:142: "Kh�ng l?y du?c gi� ETH/BTC/BNB. D?ng tru?c khi deploy. " +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:149: QMS: 100000000n,  // Gi� gi? d?nh testnet: 1 QMS = 1 USD
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:158: if (prices[key] <= 0n) throw new Error("Gi� " + key + " kh�ng h?p l?.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:168: throw new Error("Kh�ng t�m th?y config V3 hi?n t?i.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:181: throw new Error(`Sai chain ID ${network.chainId}; y�u c?u ${CHAIN_ID}.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:185: if (!signer) throw new Error("Kh�ng c� signer.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:200: "V� c?n �t nh?t 8 QMS d? seed 5 QMS pools v� gi? l?i ph� gas. " +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:201: "N?p th�m native QMS r?i ch?y l?i."
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:206: throw new Error(`V� signer ${admin} kh�c v� admin trong config V3.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:224: throw new Error("Kh�ng t�m th?y createPair(address,address) tr�n router ho?c factory.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:245: throw new Error("Staging V4 hi?n h?u thu?c c?u h�nh kh�c. Kh�ng ghi d�.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:251: console.log("T�m th?y staging V4; s? ti?p t?c t? d?a ch? d� x�c minh.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:286: throw new Error(`${role.key}: d?a ch? staging t?n t?i nhung th�ng s? token kh�ng kh?p.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:299: throw new Error(`Nonce chua d?ng b? (${latest}/${pending}). Kh�ng g?i giao d?ch m?i.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:331: `${role.key}: staging d� c� d?a ch? nhung chua c� bytecode. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:333: `Kh�ng t?o token tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:338: `${role.key}: staging c� d?a ch? chua du?c x�c minh v� kh�ng c� hash. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:376: throw new Error(`${role.key}: kh�ng l?y du?c deployment transaction.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:386: throw new Error(`${role.key}: giao d?ch deploy kh�ng th�nh c�ng. Hash=${tx.hash}`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:392: `${role.key}: d?a ch? th?c t? ${actualAddress} kh�c d?a ch? d? ki?n ${predictedAddress}.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:398: throw new Error(`${role.key}: receipt th�nh c�ng nhung chua c� bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:431: throw new Error(`${label}: factory tr? v? d?a ch? pair nhung kh�ng c� bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:455: `${label}: giao d?ch pair tru?c d� chua c� receipt. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:456: `Hash=${previous.txHash}. Kh�ng t?o c?p tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:462: `${label}: receipt tru?c d� th�nh c�ng nhung factory chua tr? v? pair. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:468: `${label}: staging c� l?n t?o pair chua r� k?t qu?. Kh�ng g?i l?i t? d?ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:496: throw new Error(`${label}: receipt th�nh c�ng nhung chua t�m th?y pair.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:516: `Ch? x�c minh du?c ${Object.keys(pairAddresses).length}/15 c?p. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:517: `Gi? nguy�n staging; kh�ng c?p nh?t config/frontend.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:661: throw new Error("K? ho?ch thanh kho?n ph?i c� d�ng 15 c?p.");
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:684: throw new Error(`${job.label}: pair chua c� d?a ch? ho?c bytecode.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:691: throw new Error(`${job.label}: pool c� reserve kh�ng nh?t qu�n; d?ng an to�n.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:714: `${job.label}: d� luu tx hash nhung RPC chua t�m th?y giao d?ch. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:715: `Hash=${previous.txHash}. Kh�ng g?i l?i.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:722: throw new Error(`${job.label}: giao d?ch v?n chua c� receipt.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:739: `${job.label}: receipt th�nh c�ng nhung reserves v?n b?ng 0. D?ng d? ki?m tra.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:774: throw new Error(`${role.key}: v� hi?n t?i kh�ng ph?i owner c?a token V6.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:797: `${role.key}: mint tru?c chua x�c minh du?c. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:798: `Hash=${previousMint.txHash}. Kh�ng mint tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:804: if (!receipt) throw new Error(`${role.key}: mint v?n chua c� receipt.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:839: throw new Error(`${role.key}: mint th?t b?i; gi? nguy�n staging.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:876: `${job.label}: c�n giao d?ch liquidity chua du?c d?i chi?u. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:877: `Hash=${previous.txHash}. Ch?y l?i sau khi x�c nh?n receipt; kh�ng g?i tr�ng.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:902: throw new Error(`${job.label}: preview LP shares b?ng 0; kh�ng g?i giao d?ch.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:963: throw new Error(`${job.label}: add liquidity th?t b?i; gi? nguy�n staging.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:968: throw new Error(`${job.label}: tx th�nh c�ng nhung pool chua c� reserves.`);
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:983: `Ch? x�c minh du?c ${confirmedLiquidity}/15 pool. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:984: `Kh�ng c?p nh?t config ho?c giao di?n. Staging d� du?c gi? l?i.`
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:1035: `Deployment d� ho�n t?t nhung chuy?n frontend kh�ng th�nh c�ng. ` +
+E:\web3\QMSwap\scripts\deploy-admin-faucet-v6.js:1036: `�� kh�i ph?c src-v3.js. Config V4: ${CONFIG_V6}. ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:131: `Signer ${deployerAddress} kh�ng kh?p admin ${admin}. Kh�ng g?i giao d?ch.`
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:138: `Sai chain ID ${network.chainId}; y�u c?u QMS Testnet 19480.`
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:151: `${role.key}: staging c� giao d?ch chua d? th�ng tin. ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:152: `Kh�ng g?i giao d?ch m?i d? tr�nh deploy tr�ng.`
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:165: `${role.key}: chua t�m th?y giao d?ch staging tr�n RPC. ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:166: `Hash=${txHash}. Kh�ng t? ph�t l?i giao d?ch.`
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:170: console.log(`${role.key}: giao d?ch d� t?n t?i; ti?p t?c ch? receipt.`);
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:184: `D?NG AN TO�N: nonce kh�ng d?ng nh?t ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:241: `${role.key}: dang ch? x�c nh?n; ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:242: `transaction ${visibleTx ? "d� th?y tr�n RPC" : "chua th?y tr�n RPC"}, ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:254: `${role.key}: qu� th?i gian ch? x�c nh?n. ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:255: `Hash=${txHash}. Giao d?ch d� luu trong staging; ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:256: `kh�ng x�a staging v� kh�ng t?o giao d?ch m?i.`
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:273: `${role.key}: receipt th�nh c�ng nhung chua t�m th?y bytecode t?i ${address}. ` +
+E:\web3\QMSwap\scripts\deploy-multipair-v3.js:274: `Gi? nguy�n staging d? ki?m tra.`
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:33: throw new Error(`Sai chain ID ${network.chainId}; kh�ng g?i giao d?ch.`);
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:37: throw new Error(`Sai v� signer ${address}; kh�ng g?i giao d?ch.`);
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:56: `Nonce d� thay d?i ho?c kh�ng kh?p d? ki?n. ` +
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:57: `Y�u c?u confirmed=${FIRST_NONCE}, pending=${LAST_NONCE + 1}. ` +
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:58: `Kh�ng g?i giao d?ch n�o.`
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:64: `�� c� file k?t qu? ${resultPath}. Kh�ng ghi d� d? tr�nh m?t d?u giao d?ch cu.`
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:71: `S? du kh�ng d? d? d�p ?ng m?c ph� t?i da d? ki?n ${ethers.formatEther(maxExposure)} QMS.`
+E:\web3\QMSwap\scripts\replace-pending-nonces.js:77: throw new Error("M?c ph� d?t th?p hon base fee hi?n t?i; kh�ng g?i giao d?ch.");
+E:\web3\QMSwap\test\qmswap-v3.test.js:96: describe("QMSwap MultiPair V3 â€” local tests", function () {
+E:\web3\QMSwap\test\qmswap-v3.test.js:220: describe("QMSwap V3 â€” negative and access-control tests", function () {
+E:\web3\QMSwap\test\qmswap-v3.test.js:275: describe("QMSwap V3 â€” deeper correctness tests", function () {

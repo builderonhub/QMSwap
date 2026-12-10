@@ -1,0 +1,23 @@
+{
+  "name": "qms-perpdex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "build": "vite build frontend --base=/perpdex/",
+    "dev": "npm run build && hardhat run dev/local.cjs",
+    "start": "node backend/qms.js",
+    "deploy:qms": "npm run compile && node dev/qms.js deploy",
+    "publish:qms": "node dev/qms.js publish"
+  },
+  "dependencies": { "ethers": "6.17.0" },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "3.1.3",
+    "hardhat": "2.29.1",
+    "solc": "0.8.26",
+    "vite": "6.4.4"
+  }
+}

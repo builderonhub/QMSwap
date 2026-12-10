@@ -206,23 +206,7 @@
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap topbar">
-    <a class="brand" href="/"><span class="brand-mark">Q</span> QMSwap</a>
-    <nav>
-      <a href="/" data-page="swap">Swap</a>
-      <a href="/liquidity.html" data-page="liquidity">Add Liquidity</a>
-      <a href="/faucet.html" data-page="faucet">Faucet</a>
-      <a href="/portfolio.html" class="active" data-page="portfolio">Portfolio</a>
-      <a href="/market.html" data-page="market">Market</a>
-      <a href="/history.html" data-page="history">History</a>
-    </nav>
-    <div class="top-actions">
-      <span class="network" id="networkPill"><span class="dot"></span> QMS Testnet · Chain 19480</span>
-      <button id="connectBtn" class="primary">Connect Wallet</button>
-    </div>
-  </div>
-</header>
+<div id="qmsHeaderMount"></div>
 
 <main class="wrap">
   <section class="intro">
@@ -334,7 +318,7 @@
     <br>Last updated: <span id="updatedAt">Not updated</span>.
   </div>
 
-  <footer>QMSwap · Wallet Portfolio · QMS Testnet</footer>
+  <aside class="qms-legacy-links"><details><summary>Legacy asset recovery</summary><p><a href="/liquidity.html">Withdraw existing LP</a><a href="/market.html">Manage existing Spot orders</a></p></details></aside><footer>QMSwap · Wallet Portfolio · QMS Testnet</footer>
 </main>
 
 <script type="module" src="./portfolio.js?build=20261030-p27"></script>

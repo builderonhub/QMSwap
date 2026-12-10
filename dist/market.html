@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMSwap | Market</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0e14;
+  --panel: #121824;
+  --panel2: #171f2d;
+  --line: #273247;
+  --text: #edf2ff;
+  --muted: #8e9bb4;
+  --accent: #9878ff;
+  --green: #58d6a4;
+  --yellow: #f4c66b;
+  --red: #ff858b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+a { color: #b6a4ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { width: min(1100px, calc(100% - 32px)); margin: auto; }
+header { border-bottom: 1px solid var(--line); background: #0d121b; }
+.topbar {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand { color: var(--text); font-size: 18px; font-weight: 850; }
+.brand span { color: var(--accent); }
+nav { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+nav a, button {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel2);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+nav a.active, button.active {
+  border-color: var(--accent);
+  background: #2a2142;
+}
+button { cursor: pointer; }
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #100c20;
+}
+button:disabled { opacity: .55; cursor: wait; }
+.network { color: var(--muted); font-size: 11px; }
+main { padding: 34px 0 54px; }
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+h1 { margin: 7px 0; font-size: 36px; letter-spacing: -1px; }
+.sub { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.actions, .quote-switch { display: flex; align-items: center; gap: 8px; }
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel);
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 17px 18px;
+  border-bottom: 1px solid var(--line);
+}
+h2 { margin: 0; font-size: 15px; }
+.hint { margin-top: 5px; color: var(--muted); font-size: 10px; }
+.quote-switch button { min-width: 72px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 650px; }
+th {
+  padding: 12px 15px;
+  background: #101621;
+  color: var(--muted);
+  font-size: 9px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+td {
+  padding: 15px;
+  border-top: 1px solid #202a3a;
+  font-size: 12px;
+}
+.asset-name { font-size: 13px; font-weight: 850; }
+.asset-meta { margin-top: 4px; color: var(--muted); font-size: 10px; }
+.price-cell { font-weight: 850; font-variant-numeric: tabular-nums; }
+.state {
+  display: inline-flex;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.state-live { color: var(--green); background: #153326; }
+.state-warn { color: var(--yellow); background: #382c16; }
+.empty { padding: 26px !important; color: var(--muted); text-align: center; }
+.status {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.status[data-tone="success"] { color: var(--green); }
+.status[data-tone="warn"] { color: var(--yellow); }
+.status[data-tone="error"] { color: var(--red); }
+.note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+footer {
+  padding: 20px 0;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+@media (max-width: 700px) {
+  .topbar { padding: 12px 0; }
+  nav { width: 100%; }
+  nav a { flex: 1; text-align: center; }
+  main { padding-top: 24px; }
+  .intro { align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <a class="brand" href="/"><span>Q</span> QMSwap</a>
+    <nav>
+      <a href="/">Swap</a>
+      <a href="/market.html" class="active">Market</a>
+      <a href="/liquidity.html">Add Liquidity</a>
+      <a href="/faucet.html">Faucet</a>
+      <a href="/portfolio.html">Portfolio</a>
+      <a href="/history.html">History</a>
+    </nav>
+    <span class="network">QMS Testnet | Chain 19480</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="eyebrow">Token Prices</div>
+      <h1>Market</h1>
+      <div class="sub">
+        Live indicative prices for QMS, BTC, ETH, USDT and USDC.
+        Select USDT or USDC as the quote currency.
+      </div>
+    </div>
+    <div class="actions">
+      <span class="network" id="updatedAt">Not updated</span>
+      <button class="primary" id="refreshBtn" type="button">Refresh</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2>Token Prices</h2>
+        <div class="hint">Prices are read from available QWAP on-chain routes.</div>
+      </div>
+      <div class="quote-switch" role="group" aria-label="Quote currency">
+        <button type="button" data-quote="USDT" class="active" aria-pressed="true">USDT</button>
+        <button type="button" data-quote="USDC" aria-pressed="false">USDC</button>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th id="priceHeader">Price (USDT)</th>
+            <th>Price Route</th>
+            <th>Contract</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tokenRows">
+          <tr><td colspan="5" class="empty">Loading token prices...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="status" id="marketStatus" role="status">
+    Connecting to QMS Testnet...
+  </div>
+
+  <div class="note">
+    QMS uses the QWAP WQMS market as an indicative wrapped-token price reference.
+    Prices are on-chain quotes, not guaranteed market execution prices.
+  </div>
+
+  <footer>QMSwap | Market | QMS Testnet | Auto-refresh every 60 seconds</footer>
+</main>
+
+<script type="module" src="./market.js?build=p28-simple-20261031"></script>
+</body>
+</html>

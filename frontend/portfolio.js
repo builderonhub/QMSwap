@@ -1,13 +1,18 @@
+import { mountHeader } from "./qms-core/header.js";
+import { getWalletProvider as sharedProvider, walletAccounts, switchQmsNetwork } from "./qms-core/wallet.js";
+mountHeader("portfolio");
 import { ethers } from "ethers";
+import {
+  QWAP_ROUTER_ADDRESS as QWAP_ROUTER,
+  QWAP_FACTORY_ADDRESS as QWAP_FACTORY,
+  QWAP_WRAPPED_NATIVE_ADDRESS as WQMS
+} from "./qwap-deployment.js";
 
 const RPC_URL = "https://rpc.testnet.qms.finance";
 const CHAIN_ID = 19480n;
 const CHAIN_HEX = "0x4c18";
 const EXPLORER = "https://testnet.qmsscan.io";
 
-const QWAP_ROUTER = "0x93AFF45f28e5DF1b55f5AEFEfB807De843b12619";
-const QWAP_FACTORY = "0x93AFD9aC50822F82c7C4f2Ec8Ec2463b086Fb878";
-const WQMS = "0x9AA510295aC664A3d5A3182a3eFe959DE2B12c34";
 const USDC_QWAP = "0xDd4D61DF875cc613E1372c78827a5F4C2741bf11";
 
 const $ = id => document.getElementById(id);
@@ -123,15 +128,7 @@ function setStatus(message, type = "") {
   $("status").dataset.tone = type;
 }
 
-function getInjectedWallet() {
-  if (window.okxwallet && typeof window.okxwallet.request === "function") {
-    return window.okxwallet;
-  }
-  if (window.ethereum && typeof window.ethereum.request === "function") {
-    return window.ethereum;
-  }
-  return null;
-}
+function getInjectedWallet() { return sharedProvider(); }
 
 function normalizeLocalAsset(key, raw) {
   if (!raw || typeof raw !== "object") return null;
@@ -225,46 +222,7 @@ function updateWalletLabel() {
   $("connectBtn").textContent = account ? shortAddress(account) : "Connect Wallet";
 }
 
-async function ensureTestnet() {
-  const network = await walletProvider.getNetwork();
-  if (network.chainId === CHAIN_ID) return;
-
-  if (!injectedWallet) {
-    throw new Error("Connect your wallet first.");
-  }
-
-  try {
-    await injectedWallet.request({
-      method: "wallet_switchEthereumChain",
-      params: [{ chainId: CHAIN_HEX }]
-    });
-  } catch (error) {
-    if (error?.code !== 4902) throw error;
-
-    await injectedWallet.request({
-      method: "wallet_addEthereumChain",
-      params: [{
-        chainId: CHAIN_HEX,
-        chainName: "QMS Testnet",
-        nativeCurrency: { name: "QMS", symbol: "QMS", decimals: 18 },
-        rpcUrls: [RPC_URL],
-        blockExplorerUrls: [EXPLORER]
-      }]
-    });
-
-    await injectedWallet.request({
-      method: "wallet_switchEthereumChain",
-      params: [{ chainId: CHAIN_HEX }]
-    });
-  }
-
-  walletProvider = new ethers.BrowserProvider(injectedWallet);
-  const switchedNetwork = await walletProvider.getNetwork();
-
-  if (switchedNetwork.chainId !== CHAIN_ID) {
-    throw new Error("Your wallet is not connected to QMS Testnet.");
-  }
-}
+async function ensureTestnet() { await switchQmsNetwork(); walletProvider = new ethers.BrowserProvider(injectedWallet); }
 
 function bindWalletEvents() {
   if (walletEventsBound || !injectedWallet) return;
@@ -298,9 +256,7 @@ async function connectWallet() {
       throw new Error("No MetaMask or compatible EVM wallet was found.");
     }
 
-    const accounts = await injectedWallet.request({
-      method: "eth_requestAccounts"
-    });
+    const accounts = await walletAccounts(true);
 
     if (!accounts?.length) return;
 
@@ -919,7 +875,7 @@ async function boot() {
   bindWalletEvents();
 
   try {
-    const accounts = await injectedWallet.request({ method: "eth_accounts" });
+    const accounts = await walletAccounts(false);
 
     if (accounts?.length) {
       account = ethers.getAddress(accounts[0]);

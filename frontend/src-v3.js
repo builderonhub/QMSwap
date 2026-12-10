@@ -1,4 +1,7 @@
+import { headerMarkup } from "./qms-core/header.js";
+import { getWalletProvider as sharedProvider, walletAccounts, switchQmsNetwork } from "./qms-core/wallet.js";
 import { ethers } from "ethers";
+import { QWAP_ROUTER_ADDRESS, QWAP_FACTORY_ADDRESS, QWAP_WRAPPED_NATIVE_ADDRESS } from "./qwap-deployment.js";
 
 const RPC_URL = "https://rpc.testnet.qms.finance";
 const CHAIN_ID = 19480n;
@@ -6,76 +9,13 @@ const CHAIN_HEX = "0x4c18";
 
 let qmsNetworkSetupPromise = null;
 
-async function ensureQmsNetworkConfigured() {
-  if (qmsNetworkSetupPromise) {
-    return qmsNetworkSetupPromise;
-  }
-
-  qmsNetworkSetupPromise = (async () => {
-    const wallet = getInjectedWalletProvider();
-    const expectedChain = CHAIN_HEX.toLowerCase();
-
-    const currentChain = String(
-      await wallet.request({ method: "eth_chainId" })
-    ).toLowerCase();
-
-    if (currentChain === expectedChain) return;
-
-    try {
-      await wallet.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: CHAIN_HEX }]
-      });
-    } catch (error) {
-      if (error?.code !== 4902) throw error;
-
-      await wallet.request({
-        method: "wallet_addEthereumChain",
-        params: [{
-          chainId: CHAIN_HEX,
-          chainName: "QMS Testnet",
-          nativeCurrency: { name: "QMS", symbol: "QMS", decimals: 18 },
-          rpcUrls: [RPC_URL],
-          blockExplorerUrls: [EXPLORER]
-        }]
-      });
-
-      const chainAfterAdd = String(
-        await wallet.request({ method: "eth_chainId" })
-      ).toLowerCase();
-
-      if (chainAfterAdd !== expectedChain) {
-        await wallet.request({
-          method: "wallet_switchEthereumChain",
-          params: [{ chainId: CHAIN_HEX }]
-        });
-      }
-    }
-
-    const finalChain = String(
-      await wallet.request({ method: "eth_chainId" })
-    ).toLowerCase();
-
-    if (finalChain !== expectedChain) {
-      throw new Error("Please connect your wallet to QMS Testnet.");
-    }
-  })();
-
-  try {
-    await qmsNetworkSetupPromise;
-  } finally {
-    qmsNetworkSetupPromise = null;
-  }
-}
+async function ensureQmsNetworkConfigured() { return switchQmsNetwork(); }
 const ZERO = "0x0000000000000000000000000000000000000000";
 const EXPLORER = "https://testnet.qmsscan.io";
 
 const $ = (id) => document.getElementById(id);
 const rpc = new ethers.JsonRpcProvider(RPC_URL, 19480);
 
-const QWAP_ROUTER_ADDRESS = "0x93AFF45f28e5DF1b55f5AEFEfB807De843b12619";
-const QWAP_FACTORY_ADDRESS = "0x93AFD9aC50822F82c7C4f2Ec8Ec2463b086Fb878";
-const QWAP_WRAPPED_NATIVE_ADDRESS = "0x9AA510295aC664A3d5A3182a3eFe959DE2B12c34";
 const QPAD_FACTORY_ADDRESS = "0xe5DCc73c9a2A06DA4E6FA0F259a6024bf3b1e4F0";
 
 const QPAD_DISCOVERY_ABI = [
@@ -130,6 +70,7 @@ const QWAP_AUTO_STORAGE_KEY = "qmswap.qpadDiscovery.v2";
 
 const customQwapAssets = Object.create(null);
 const IMPORTED_ASSETS_STORAGE_KEY = "qmswap.importedAssets.v1";
+try { localStorage.removeItem(IMPORTED_ASSETS_STORAGE_KEY); } catch {}
 const MAX_IMPORTED_ASSETS = 50;
 let tokenImportBusy = false;
 
@@ -405,31 +346,15 @@ function makeOptions(selected) {
 }
 
 function shell(page,content) {
+  document.body.dataset.qmsPage=page;
   $("app").innerHTML = `
     <div class="shell">
-      <header class="topbar">
-        <a class="brand" href="/">
-          <span class="brand-mark">Q</span>
-          <span>QMSwap</span>
-        </a>
-        <nav class="main-nav">
-          <a href="/" data-page="swap" class="${page==="swap"?"active":""}">Swap</a>
-          <a href="/liquidity.html" data-page="liquidity" class="${page==="liquidity"?"active":""}">Add Liquidity</a>
-          <a href="/market.html" data-page="market" class="${page==="market"?"active":""}">Market</a>
-          <a href="/faucet.html" data-page="faucet" class="${page==="faucet"?"active":""}">Faucet</a>
-          <a href="/portfolio.html" data-page="portfolio" class="${page==="portfolio"?"active":""}">Portfolio</a>
-          <a href="/history.html" data-page="history" class="${page==="history"?"active":""}">History</a>
-        </nav>
-        <div class="top-actions">
-          <span class="network-pill"><span class="dot"></span> QMS Testnet</span>
-          <button class="wallet-btn" id="connectBtn">Connect Wallet</button>
-        </div>
-      </header>
+      ${headerMarkup(page)}
       <main class="main">${content}</main>
       <footer class="footer">QMSwap | 0.30% swap fee</footer>
     </div>`;
 
-  $("connectBtn").addEventListener("click",() => connectWallet(true));
+  $("connectBtn").addEventListener("click",() => connectWallet(true).catch(e => setStatus(errorText(e),"error")));
 }
 
 async function renderMarket() {
@@ -914,7 +839,7 @@ async function renderMarket() {
 
       <section class="market-intro">
         <div>
-          <div class="market-eyebrow">QMSwap V6 · On-chain Markets</div>
+          <div class="market-eyebrow">QMS Testnet 2 · QWAP pools</div>
           <h1 class="market-title">Market</h1>
           <div class="market-subtitle">
             Current prices and limit trading from QMSwap.
@@ -928,7 +853,7 @@ async function renderMarket() {
 
       <section class="market-stats">
         <div class="market-stat">
-          <div class="market-stat-label">QMSwap TVL</div>
+          <div class="market-stat-label">Tracked QWAP liquidity</div>
           <div class="market-stat-value" id="totalTvl">—</div>
           <div class="market-stat-meta" id="tvlMeta">Selected quote currency</div>
         </div>
@@ -940,7 +865,7 @@ async function renderMarket() {
         <div class="market-stat">
           <div class="market-stat-label">Active Pools</div>
           <div class="market-stat-value" id="activePools">—</div>
-          <div class="market-stat-meta">Active token pairs</div>
+          <div class="market-stat-meta">Funded / tracked QWAP pools</div>
         </div>
         <div class="market-stat">
           <div class="market-stat-label">QMS Testnet Block</div>
@@ -1224,7 +1149,7 @@ async function renderMarket() {
             <div>
               <h2>Token Prices</h2>
               <div class="market-hint">
-                Spot prices based on available market liquidity.
+                Quotes for one token in USDT from QWAP pools on QMS Testnet 2.
               </div>
             </div>
             <div class="quote-switch">
@@ -1282,7 +1207,7 @@ async function renderMarket() {
           </div>
 
           <div class="chart-footnote" id="chartFootnote">
-            Prices are calculated from on-chain QMSwap V6 swaps.
+            Historical quotes use the selected QWAP route.
           </div>
         </section>
         </div>
@@ -1447,27 +1372,80 @@ async function renderMarket() {
     getSigner: () => signer,
     ensureWallet,
 
-    getAssets: () => assetKeys("swap")
-      .filter(key => key === "QMS" || isQwapAssetKey(key))
-      .map(key => {
-        const item = asset(key);
-        if (!item) return null;
+    getAssets: () => {
+      const records = new Map();
 
-        return {
+      const keys = [
+        ...new Set([
+          ...assetKeys("swap"),
+          ...Object.keys(customQwapAssets).filter(isQwapAssetKey)
+        ])
+      ];
+
+      const addAsset = (key, item) => {
+        if (!item?.address || !ethers.isAddress(item.address)) return;
+
+        const address = key === "QMS"
+          ? QWAP_WRAPPED_NATIVE_ADDRESS
+          : item.address;
+
+        const lower = address.toLowerCase();
+
+        if (records.has(lower)) return;
+
+        records.set(lower, {
           key,
           symbol: key === "QMS"
             ? "QMS"
             : String(item.symbol || key),
-          address: key === "QMS"
-            ? QWAP_WRAPPED_NATIVE_ADDRESS
-            : item.address,
+          address,
           decimals: Number(item.decimals ?? 18),
           native: key === "QMS",
           displayName: item.displayName || item.symbol || key,
-          source: item.source || "QWAP"
-        };
-      })
-      .filter(Boolean),
+          source: item.source || "QWAP",
+          pools: Array.isArray(item.pools) ? item.pools : [],
+          pairAddress: item.pairAddress || item.qwapPairAddress || null,
+          baseAddress: item.baseAddress || null
+        });
+      };
+
+      for (const key of keys) {
+        addAsset(key, asset(key));
+      }
+
+      // Market can load saved imported tokens without waiting for
+      // the Swap page to restore and revalidate every cached token.
+      try {
+        const saved = JSON.parse(
+          sessionStorage.getItem(IMPORTED_ASSETS_STORAGE_KEY) || "null"
+        );
+
+        if (
+          Number(saved?.chainId) === Number(CHAIN_ID) &&
+          saved.qwapFactory === QWAP_FACTORY_ADDRESS &&
+          Array.isArray(saved.items)
+        ) {
+          for (const item of saved.items.slice(0, MAX_IMPORTED_ASSETS)) {
+            if (
+              !ethers.isAddress(item?.address) ||
+              !Array.isArray(item.pools) ||
+              !item.pools.some(pool => pool?.venue === "QWAP")
+            ) {
+              continue;
+            }
+
+            addAsset(importedTokenKey(item.address), {
+              ...item,
+              source: "Imported"
+            });
+          }
+        }
+      } catch (error) {
+        console.debug("Market imported-token cache unavailable:", error);
+      }
+
+      return [...records.values()];
+    },
 
     getQwapConfig: () => ({
       routerAddress: QWAP_ROUTER_ADDRESS,
@@ -2275,42 +2253,18 @@ async function loadConfig() {
 function getPage() {
   const path = location.pathname.toLowerCase();
 
-  if (path.endsWith("/market.html")) return "market";
+  if (/\/market(?:\.html|\/index\.html)?\/?$/.test(path)) return "market";
   if (path.endsWith("/faucet.html")) return "faucet";
   if (path.endsWith("/liquidity.html")) return "liquidity";
 
   return "swap";
 }
 
-function getInjectedWalletProvider() {
-  if (
-    window.okxwallet &&
-    typeof window.okxwallet.request === "function"
-  ) {
-    return window.okxwallet;
-  }
-
-  const ethereum = window.ethereum;
-
-  if (ethereum && Array.isArray(ethereum.providers)) {
-    const okxProvider = ethereum.providers.find(
-      (item) => item && item.isOKXWallet &&
-        typeof item.request === "function"
-    );
-
-    if (okxProvider) return okxProvider;
-  }
-
-  return ethereum && typeof ethereum.request === "function"
-    ? ethereum
-    : null;
-}
+function getInjectedWalletProvider() { return sharedProvider(); }
 async function connectWallet(requestAccounts=true) {
   if (!getInjectedWalletProvider()) throw new Error("No compatible EVM wallet was found. Enable OKX Wallet and reload the page.");
 
-  const accounts = await getInjectedWalletProvider().request({
-    method: requestAccounts ? "eth_requestAccounts" : "eth_accounts"
-  });
+  const accounts = await walletAccounts(requestAccounts);
 
   if (!accounts || !accounts.length) {
     if (requestAccounts) throw new Error("No account is selected in MetaMask.");
@@ -2439,7 +2393,6 @@ function minWithSlippage(amount) {
 }
 
 async function bindSwap() {
-  $("connectBtn").addEventListener("click",() => connectWallet(true).catch(e => setStatus(errorText(e),"error")));
   $("importTokenBtn").addEventListener("click", importTokenByAddress);
   const importModal = $("tokenImportModal");
 
@@ -2766,8 +2719,9 @@ function saveImportedTokens() {
     }));
 
   try {
-    localStorage.setItem(IMPORTED_ASSETS_STORAGE_KEY, JSON.stringify({
+    sessionStorage.setItem(IMPORTED_ASSETS_STORAGE_KEY, JSON.stringify({
       version: 1,
+      qwapFactory: QWAP_FACTORY_ADDRESS,
       chainId: Number(CHAIN_ID),
       items
     }));
@@ -2779,7 +2733,7 @@ function saveImportedTokens() {
 async function restoreImportedTokens() {
   let saved;
   try {
-    saved = JSON.parse(localStorage.getItem(IMPORTED_ASSETS_STORAGE_KEY) || "null");
+    saved = JSON.parse(sessionStorage.getItem(IMPORTED_ASSETS_STORAGE_KEY) || "null");
   } catch {
     return;
   }
@@ -5609,14 +5563,13 @@ async function init() {
       getInjectedWalletProvider().on("chainChanged",() => location.reload());
     }
 
-    if (getInjectedWalletProvider()) {
-      const accounts = await getInjectedWalletProvider().request({method:"eth_accounts"});
-      if (accounts?.length) {
-        try {
-          await connectWallet(false);
-        } catch (err) {
-          setStatus(errorText(err),"error");
-        }
+    const wallet = getInjectedWalletProvider();
+    if (wallet) {
+      try {
+        const accounts = await walletAccounts(false);
+        if (accounts?.length) await connectWallet(false);
+      } catch (err) {
+        setStatus(errorText(err),"error");
       }
     }
   } catch (err) {

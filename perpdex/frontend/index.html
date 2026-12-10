@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101321"><title>QMS PerpDEX · Trade</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><b>Q</b> QMS <span>PerpDEX</span></a>
+  <div class="actions"><span class="network" id="network">Connecting</span><button id="demo" hidden>Demo Wallet</button><button id="connect">Connect Wallet</button></div>
+</div></header>
+<main>
+  <div class="overview"><div><label for="market">Perpetual market</label>
+    <h1><select id="market"><option value="0">BTC-USDT</option><option value="1">ETH-USDT</option></select></h1></div>
+    <div><span>Mark Price · USDT</span><strong id="mark">—</strong></div>
+    <div><span>Index Price · USDT</span><strong id="index">—</strong></div>
+    <div><span>1 USDT · USDC</span><strong id="fx">—</strong></div>
+    <div><span>Oracle</span><strong class="small" id="fresh">—</strong></div></div>
+  <div class="grid"><section><div class="heading"><h2>Order Book</h2><span id="block"></span></div>
+    <div class="table-wrap"><table><thead><tr><th>Price (USDT)</th><th>Size</th><th>Side</th></tr></thead><tbody id="book"></tbody></table></div>
+    <p class="hint">Select a price level to fill the order price.</p></section>
+  <section><h2>Limit Order</h2><form id="order"><div class="sides"><label><input type="radio" name="side" value="buy" checked> Long</label><label><input type="radio" name="side" value="sell"> Short</label></div>
+    <label>Limit Price (USDT)<input name="price" inputmode="decimal" required></label>
+    <div class="pair"><label>Size <span id="unit"></span><input name="size" inputmode="decimal" value="0.01" required></label>
+      <label>Leverage (×)<input name="leverage" type="number" min="1" max="100" step="1" value="5" required></label></div>
+    <p id="estimate" class="hint">—</p><button class="primary" type="submit">Sign Limit Order</button></form></section></div>
+  <section><div class="heading"><h2>USDC Margin</h2><span id="account">Wallet not connected</span></div>
+    <div class="balances"><div><span>Wallet Balance</span><strong id="walletBalance">—</strong></div><div><span>Available Balance</span><strong id="available">—</strong></div>
+      <form id="cash"><label>USDC Amount<input name="amount" inputmode="decimal" placeholder="100" required></label>
+        <button name="cashAction" value="deposit">Deposit</button><button name="cashAction" value="withdraw">Withdraw</button></form></div></section>
+  <section><h2>Open Orders</h2><div class="table-wrap"><table><thead><tr><th>Market</th><th>Side</th><th>Price</th><th>Remaining</th><th></th></tr></thead><tbody id="mine"></tbody></table></div></section>
+  <section><div class="heading"><h2>My Positions</h2><span>Isolated margin</span></div>
+    <div class="table-wrap"><table><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry Price</th><th>USDC Margin</th><th>PnL after funding</th><th></th></tr></thead><tbody id="positions"></tbody></table></div>
+    <div class="pager"><button id="older" hidden>Older Positions</button><button id="newest" hidden>Latest Positions</button></div>
+    <p class="hint">Positions can be closed subject to available liquidity and contract risk checks.</p></section>
+  <p id="message" role="status" aria-live="polite">Loading order book…</p>
+</main><script type="module" src="./app.js"></script></body></html>
