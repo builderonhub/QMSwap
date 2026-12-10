@@ -11,6 +11,6 @@
                          "source":  "/qms-chart/api/candles"
                      }
                  ],
-    "buildCommand":  "npm run build -- --outDir dist",
-    "outputDirectory":  "frontend/dist"
+    "buildCommand":  "npm run build -- --outDir ../dist --emptyOutDir",
+    "outputDirectory":  "dist"
 }
