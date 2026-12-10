@@ -11,6 +11,6 @@
                          "source":  "/qms-chart/api/candles"
                      }
                  ],
-    "buildCommand":  "npm run build -- --outDir ../dist --emptyOutDir",
+    "buildCommand":  "node vercel-build.mjs",
     "outputDirectory":  "dist"
 }
