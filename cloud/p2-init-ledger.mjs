@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import {realGit as git} from './p2-ledger.mjs';
+const file=process.argv[2];
+const raw=JSON.parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,''));
+if(raw.cap!=='50000000000000000'||BigInt(raw.used)<0n||BigInt(raw.used)>BigInt(raw.cap)||raw.halted||raw.pending==='uncertain')throw Error('Existing gas journal cannot be migrated');
+if(git('ls-remote','--heads','origin','refs/heads/qms-keeper-state').trim())throw Error('State branch already exists, no reset');
+const data={scope:raw.scope,cap:raw.cap,used:raw.used,pending:raw.pending??null,halted:false};
+const blob=git('hash-object','-w','--stdin',{input:JSON.stringify(data)+'\n'}).trim();
+const config=git('hash-object','-w','--stdin',{input:'{"git":{"deploymentEnabled":false}}\n'}).trim();
+const tree=git('mktree',{input:`100644 blob ${blob}\tkeeper.json\n100644 blob ${config}\tvercel.json\n`}).trim();
+const commit=git('commit-tree',tree,'-m','Initialize existing P2 keeper gas ledger').trim();
+git('push','origin',commit+':refs/heads/qms-keeper-state');
+console.log('Keeper ledger migrated; existing used gas preserved.');

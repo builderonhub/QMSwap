@@ -1,0 +1,2 @@
+import {createP2Runtime} from './p2-runtime.mjs';
+let r;try{r=await createP2Runtime({initial:true,withKeeper:true});console.log(JSON.stringify(r.cfg));}catch(e){console.error('P2 identity verification failed:',e.code||e.name);process.exitCode=1;}finally{r?.provider.destroy();}

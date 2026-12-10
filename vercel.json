@@ -12,5 +12,13 @@
                      }
                  ],
     "buildCommand":  "node vercel-build.mjs",
-    "outputDirectory":  "dist"
+    "outputDirectory":  "dist",
+    "regions":  [
+                    "sin1"
+                ],
+    "functions":  {
+                      "api/qms-perp.js":  {
+                                              "maxDuration":  30
+                                          }
+                  }
 }

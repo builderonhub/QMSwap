@@ -1,0 +1,31 @@
+name: QMS P2 Testnet Keeper
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '3-59/5 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: qms-p2-keeper
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - run: |
+          git config user.name 'QMS Keeper'
+          git config user.email 'qms-keeper@users.noreply.github.com'
+          node cloud/p2-keeper-job.mjs
+        env:
+          QMS_P2_CONFIG: ${{ secrets.QMS_P2_CONFIG }}
+          QMS_QUOTE_KEY: ${{ secrets.QMS_QUOTE_KEY }}
+          QMS_QLP_KEY: ${{ secrets.QMS_QLP_KEY }}
+          QMS_KEEPER_KEY: ${{ secrets.QMS_KEEPER_KEY }}
