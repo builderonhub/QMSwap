@@ -235,14 +235,50 @@ async function loadChart(reset=false) {
 
         if(version !== requestVersion) return;
 
-        if(data.symbol !== selectedSymbol ||
-           data.interval !== selectedInterval ||
-           !Array.isArray(data.candles) ||
-           !data.candles.length) {
-            throw Error("Market response mismatch");
+        let incoming;
+
+        if(Array.isArray(data)){
+            incoming = data.map(c => ({
+                time: Number(c[0]),
+                open: Number(c[1]),
+                high: Number(c[2]),
+                low: Number(c[3]),
+                close: Number(c[4]),
+                volume: Number(c[5])
+            }));
+        } else {
+            if(data?.symbol !== selectedSymbol ||
+               data?.interval !== selectedInterval ||
+               !Array.isArray(data?.candles)){
+                throw Error("Market response mismatch");
+            }
+
+            incoming = data.candles.map(c => ({
+                time: Number(c.time),
+                open: Number(c.open),
+                high: Number(c.high),
+                low: Number(c.low),
+                close: Number(c.close),
+                volume: Number(c.volume)
+            }));
         }
 
-        candles = data.candles;
+        if(!incoming.length || incoming.some(c =>
+            !Number.isSafeInteger(c.time) ||
+            c.time <= 0 ||
+            ![c.open,c.high,c.low,c.close,c.volume]
+                .every(Number.isFinite) ||
+            Math.min(c.open,c.high,c.low,c.close) <= 0 ||
+            c.high < Math.max(c.open,c.close) ||
+            c.low > Math.min(c.open,c.close) ||
+            c.volume < 0
+        )){
+            throw Error("Invalid candle data");
+        }
+
+        candles = [...new Map(
+            incoming.map(c => [c.time,c])
+        ).values()].sort((a,b)=>a.time-b.time);
 
         const last = candles.at(-1);
 
